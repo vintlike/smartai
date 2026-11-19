@@ -16,7 +16,7 @@ import {
   UserOutlined,
 } from '@ant-design/icons';
 import { prepareWithSegments, walkLineRanges } from '@chenglou/pretext';
-import { App, Avatar, Button, Card, Empty, Input, Select, Tag, Tooltip } from 'antd';
+import { App, Avatar, Badge, Button, Card, Empty, Input, Select, Tooltip } from 'antd';
 import type { TextAreaRef } from 'antd/es/input/TextArea';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -495,7 +495,13 @@ export default function AIChat() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate text-13px">{item.title}</span>
-                    <Tag className="m-0 shrink-0 text-11px">{item.messageCount ?? 0} 条</Tag>
+                    <Badge
+                      className="shrink-0"
+                      count={item.messageCount ?? 0}
+                      showZero
+                      size="small"
+                      title={`${item.messageCount ?? 0} 条消息`}
+                    />
                   </div>
                   <div className="mt-1 text-11px text-[var(--ant-color-text-tertiary)]">
                     {formatMoment(item.lastConversationTime)} · {item.tokenUsed ?? 0} tokens

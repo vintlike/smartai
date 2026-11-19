@@ -49,17 +49,17 @@ export default function PageContainer({
     <div className={`page-container ${className ?? ''}`} style={style}>
       {(title || titleBefore || extra) && (
         <div className="page-header">
-          <div className="page-header-heading flex items-center justify-between mb-5">
-            <div className="page-header-heading-left flex items-center gap-2">
+          <div className="page-header-heading flex flex-wrap items-center justify-between gap-y-2 mb-5">
+            <div className="page-header-heading-left flex min-w-0 items-center gap-2">
               {titleBefore}
               {title && (
-                <Title level={4} className="page-header-heading-title mb-0!">
+                <Title level={4} className="page-header-heading-title mb-0! truncate">
                   {title}
                 </Title>
               )}
             </div>
             {extra && (
-              <div className="page-header-heading-extra flex items-center gap-2">
+              <div className="page-header-heading-extra flex shrink-0 items-center gap-2">
                 <div className="page-header-heading-action flex items-center gap-2">{extra}</div>
               </div>
             )}

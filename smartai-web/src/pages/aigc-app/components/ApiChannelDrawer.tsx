@@ -15,13 +15,26 @@ interface ApiKeyItem {
 interface CodeBlockProps {
   title: string;
   code: string;
+  className?: string;
+  /** 单行代码（如 URL）：不折行，横向滚动 */
+  nowrap?: boolean;
 }
 
-function CodeBlock({ title, code }: CodeBlockProps) {
+function CodeBlock({ title, code, className, nowrap }: CodeBlockProps) {
   return (
-    <div className="rounded-8px border border-solid border-[var(--ant-color-border)] bg-[var(--ant-color-bg-layout)] p-4 overflow-auto">
-      <div className="text-14px font-600 mb-2">{title}</div>
-      <pre className="text-13px m-0 whitespace-pre-wrap break-all font-mono">{code}</pre>
+    <div
+      className={`flex min-h-0 flex-col overflow-hidden rounded-8px border border-solid border-[var(--ant-color-border)] bg-[var(--ant-color-bg-layout)] ${className ?? ''}`}
+    >
+      <div className="shrink-0 border-0 border-b border-solid border-[var(--ant-color-border-secondary)] px-4 py-2 text-14px font-600">
+        {title}
+      </div>
+      <pre
+        className={`text-13px m-0 min-h-0 flex-1 overflow-auto font-mono p-4 ${
+          nowrap ? 'whitespace-pre' : 'whitespace-pre-wrap break-all'
+        }`}
+      >
+        {code}
+      </pre>
     </div>
   );
 }
@@ -205,11 +218,11 @@ for chunk in response:
           pagination={{ pageSize: 5 }}
         />
       </div>
-      <div className="flex-1 min-w-0 flex flex-col gap-4 overflow-auto">
-        <CodeBlock title="API URL" code={`${baseUrl}/chat/completions`} />
-        <CodeBlock title="Request" code={requestBody} />
-        <CodeBlock title="Response (Stream)" code={responseStream} />
-        <CodeBlock title="API 请求示例" code={pythonExample} />
+      <div className="flex-1 min-w-0 flex flex-col gap-4 min-h-0">
+        <CodeBlock title="API URL" code={`${baseUrl}/chat/completions`} nowrap />
+        <CodeBlock title="Request" code={requestBody} className="flex-1" />
+        <CodeBlock title="Response (Stream)" code={responseStream} className="flex-1" />
+        <CodeBlock title="API 请求示例" code={pythonExample} className="flex-1" />
       </div>
     </div>
   );

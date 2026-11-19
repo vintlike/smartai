@@ -299,6 +299,8 @@ export const billingApi = {
 
 export interface DashboardOverviewRecord {
   days?: number;
+  startDate?: string;
+  endDate?: string;
   current?: {
     callCount?: number;
     totalTokens?: number;
